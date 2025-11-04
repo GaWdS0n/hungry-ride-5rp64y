@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stephen Lopez - My Hero Academia</title>
+
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      #background-video {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        min-width: 100%;
+        min-height: 100%;
+        z-index: -1;
+        object-fit: cover;
+        filter: brightness(0.5);
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #fff;
+        text-align: center;
+        margin: 0;
+        padding: 40px;
+      }
+
+      .card {
+        position: relative;
+        background: rgba(60, 80, 200, 0.25); /* transparent glassy blue */
+        border-radius: 20px;
+        padding: 40px 30px;
+        max-width: 340px;
+        margin: 80px auto;
+        color: #fff;
+        text-align: center;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 12px 40px rgba(0, 255, 200, 0.35);
+      }
+
+      .circle {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        margin: 0 auto;
+        border: 5px solid #e2d3d3;
+        border-bottom: 5px solid #43052b;
+        box-shadow: 0.5px 9px 10px rgba(244, 243, 243, 0.3);
+        overflow: hidden;
+      }
+
+      .circle img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+
+      .card h2 {
+        margin-top: 20px;
+        font-size: 32px;
+      }
+
+      .card h3 {
+        margin: 10px 0;
+        font-size: 18px;
+        color: #9cf3b7;
+      }
+
+      .card p {
+        font-size: 14px;
+        padding: 0 2px;
+        font-weight: bold;
+      }
+
+      .social-links {
+        padding: 16px 0;
+      }
+
+      .social-links a {
+        display: inline-block;
+        padding: 10px;
+        margin: 4px;
+        text-decoration: none;
+        font-size: 28px;
+        border-radius: 24px;
+        position: relative;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        animation: glowPulse 2s infinite alternate;
+      }
+
+      /* Platform Colors */
+      .x {
+        color: #000;
+      }
+      .facebook {
+        color: #1877f2;
+      }
+      .youtube {
+        color: #ff0000;
+      }
+      .tiktok {
+        color: #ffffff;
+      } /* TikTok icon is white now */
+
+      /* Tooltip text */
+      .social-links a::after {
+        content: attr(data-label);
+        position: absolute;
+        bottom: -28px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.8);
+        color: #fff;
+        font-size: 12px;
+        padding: 4px 8px;
+        border-radius: 6px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease, bottom 0.3s ease;
+      }
+
+      .social-links a:hover::after {
+        opacity: 1;
+        bottom: -35px;
+      }
+
+      /* Hover + Glow Colors */
+      .x:hover {
+        text-shadow: 0 0 15px #000;
+      }
+      .facebook:hover {
+        text-shadow: 0 0 20px #1877f2;
+      }
+      .youtube:hover {
+        text-shadow: 0 0 20px #ff0000;
+      }
+      .tiktok:hover {
+        text-shadow: 0 0 20px #ee1d52, 0 0 35px #69c9d0;
+      }
+
+      /* Hover scale */
+      .social-links a:hover {
+        transform: scale(1.3);
+      }
+
+      /* Glow pulse animation using currentColor */
+      @keyframes glowPulse {
+        0% {
+          box-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+        }
+        50% {
+          box-shadow: 0 0 15px currentColor, 0 0 25px currentColor;
+        }
+        100% {
+          box-shadow: 0 0 8px currentColor, 0 0 18px currentColor;
+        }
+      }
+
+      /* SVG icon styling */
+      .social-links svg {
+        width: 1em;
+        height: 1em;
+        vertical-align: middle;
+        fill: currentColor;
+      }
+    </style>
+  </head>
+  <video autoplay muted loop playsinline id="background-video">
+    <source
+      src="https://www.pexels.com/download/video/1943483/"
+      type="video/mp4"
+    />
+  </video>
+
+  <body>
+    <div class="card">
+      <div class="circle">
+        <img
+          src="https://lh4.googleusercontent.com/r9QeK9bO3oMLtN-_1trNM6dLn-iHsAkG2aslgD-x25wvbKUA-sc7eiboLoL2rpjeEhf6Iz1nY__ujSExrWycg3w"
+          alt="profile picture"
+        />
+      </div>
+
+      <h2>Stephen Lopez</h2>
+      <h3>MY HERO ACADEMIA</h3>
+      <p>A hero <span style="color: red">WHO WILL</span> save the world</p>
+
+      <div class="social-links">
+        <!-- X -->
+        <a href="https://x.com/GaWdS0n" class="x" data-label="X">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1227">
+            <path
+              d="M714.163 519.284L1160.89 0H1044.69L667.137 442.253L368.995 0H0L468.492 681.821L0 1226.37H116.195L513.543 763.853L831.005 1226.37H1200L714.137 519.284H714.163ZM566.639 700.847L518.905 632.303L158.356 79.7014H308.433L588.49 491.155L636.224 559.699L1044.8 1150.3H894.721L566.639 700.847Z"
+            />
+          </svg>
+        </a>
+
+        <!-- Facebook -->
+        <a
+          href="https://www.facebook.com/stephen.lopez.16279"
+          class="facebook"
+          data-label="Facebook"
+        >
+          <i class="fab fa-facebook"></i>
+        </a>
+
+        <!-- YouTube -->
+        <a
+          href="https://www.youtube.com/@godson2302"
+          class="youtube"
+          data-label="YouTube"
+        >
+          <i class="fab fa-youtube"></i>
+        </a>
+
+        <!-- TikTok (white icon) -->
+        <a
+          href="https://www.tiktok.com/@gawdson123"
+          class="tiktok"
+          data-label="TikTok"
+        >
+          <i class="fab fa-tiktok"></i>
+        </a>
+      </div>
+    </div>
+  </body>
+</html>
